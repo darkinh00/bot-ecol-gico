@@ -1,0 +1,34 @@
+frases = [
+    "Sempre jogue o lixo no lugar certo.",
+    "Separe o lixo reciclável (plástico, papel, vidro).",
+    "Evite usar canudos e copos descartáveis.",
+    "Use garrafa reutilizável."
+]
+
+dicas = [
+    "Leve sua própria garrafa de água.",
+    "Evite usar plástico descartável.",
+    "Separe seu lixo para reciclagem.",
+    "Apague as luzes ao sair do quarto.",
+    "Evite desperdício de comida."
+]
+
+@bot.command()
+async def ecologico(ctx):
+    await ctx.send(random.choice(frases))
+
+
+@bot.command()
+async def dica(ctx):
+    await ctx.send(" Dica: " + random.choice(dicas))
+
+
+@bot.event
+async def on_message(message):
+    if message.author == bot.user:
+        return
+
+    palavras = ["poluição", "lixo", "sujeira"]
+
+    if any(p in message.content.lower() for p in palavras):
+        await message.channel.send(" Vamos cuidar do meio ambiente juntos! ")
